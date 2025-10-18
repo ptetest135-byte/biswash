@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biswash Shrestha - IT Support Analyst</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: #000000;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 0, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '01001001010101000010000001010011011101010111000001110000011011110111001001110100';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: rgba(0, 255, 0, 0.05);
+            overflow: hidden;
+            word-wrap: break-word;
+            line-height: 1.5;
+            padding: 20px;
+            pointer-events: none;
+            z-index: 0;
+            animation: binaryScroll 20s linear infinite;
+        }
+
+        @keyframes binaryScroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .binary-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .binary-column {
+            position: absolute;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: rgba(0, 255, 0, 0.5);
+            line-height: 20px;
+            white-space: pre;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(15, 15, 15, 0.95);
+            border-radius: 0;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 0, 0.3),
+                inset 0 0 100px rgba(0, 255, 0, 0.05);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #001a00 0%, #003300 100%);
+            color: #00ff00;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid #00ff00;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(0, 255, 0, 0.1),
+                transparent
+            );
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: #00cc00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            color: #00ff00;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h2 {
+            color: #00ff00;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00ff00;
+            position: relative;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            letter-spacing: 1px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #00cc00;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px #00ff00; }
+            50% { box-shadow: 0 0 20px #00ff00; }
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 40, 0, 0.3);
+            border-radius: 0;
+            transition: all 0.3s ease;
+            border-left: 3px solid #00ff00;
+            border: 1px solid rgba(0, 255, 0, 0.2);
+        }
+
+        .experience-item:hover, .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            border-left-color: #00ff00;
+            background: rgba(0, 50, 0, 0.4);
+        }
+
+        h3 {
+            color: #00ff00;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .meta {
+            color: #00cc00;
+            font-style: italic;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .company {
+            color: #00ff00;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(0, 40, 0, 0.6);
+            color: #00ff00;
+            padding: 8px 16px;
+            border-radius: 0;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            cursor: default;
+            border: 1px solid #00ff00;
+            font-family: 'Courier New', monospace;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+            background: rgba(0, 60, 0, 0.8);
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .skill-category {
+            margin-bottom: 15px;
+        }
+
+        .skill-category-title {
+            font-weight: 600;
+            color: #00ff00;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #00ff00;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #00cc00;
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .cert-badge {
+            background: rgba(0, 50, 0, 0.6);
+            color: #00ff00;
+            padding: 12px 20px;
+            border-radius: 0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #00ff00;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cert-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+            background: rgba(0, 70, 0, 0.8);
+        }
+
+        .achievements {
+            background: rgba(0, 40, 0, 0.4);
+            border-left: 4px solid #00ff00;
+            padding: 20px;
+            border-radius: 0;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .achievements h3 {
+            color: #00ff00;
+            margin-bottom: 15px;
+        }
+
+        .achievements ul {
+            margin-left: 20px;
+        }
+
+        .achievements li {
+            color: #00cc00;
+        }
+
+        .footer {
+            background: rgba(0, 20, 0, 0.8);
+            text-align: center;
+            padding: 20px;
+            color: #00cc00;
+            font-size: 0.9em;
+            border-top: 1px solid #00ff00;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stats-bar {
+            background: rgba(0, 30, 0, 0.6);
+            padding: 15px 40px;
+            border-bottom: 1px solid #00ff00;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #00ff00;
+        }
+
+        .stat-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+            color: #00cc00;
+            margin-top: 5px;
+        }
+
+        .download-btn {
+            background: rgba(0, 50, 0, 0.6);
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 12px 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .download-btn:hover {
+            background: rgba(0, 70, 0, 0.8);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        .download-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @media print {
+            .download-buttons,
+            .theme-toggle,
+            .scroll-progress,
+            .binary-rain,
+            .stats-bar,
+            body::before,
+            body::after {
+                display: none !important;
+            }
+            
+            .container {
+                box-shadow: none;
+                border: none;
+                background: white;
+            }
+            
+            body {
+                background: white;
+            }
+            
+            .header {
+                background: #003300 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .experience-item, .education-item {
+                page-break-inside: avoid;
+            }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 50, 0, 0.8);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 10px 15px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(0, 70, 0, 0.9);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+        }
+
+        .typing-effect {
+            overflow: hidden;
+            border-right: 2px solid #00ff00;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+            display: inline-block;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: #00ff00; }
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff00, #00cc00);
+            z-index: 1001;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .tagline {
+                font-size: 1.1em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <button class="theme-toggle" id="themeToggle">💡 Toggle Brightness</button>
+    <div class="binary-rain" id="binaryRain"></div>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Biswash Shrestha</h1>
+                <p class="tagline typing-effect">IT Support Analyst | Technical Support Specialist</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:shrebis@gmail.com" style="color: white;">shrebis@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>0432 831 405</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Sydney, Australia</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🔗</span>
+                        <a href="https://linkedin.com/in/biswash-shrestha" target="_blank" style="color: white;">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number" id="pageViews">0</div>
+                <div class="stat-label">Page Views</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="timeOnPage">00:00</div>
+                <div class="stat-label">Time on Page</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="lastVisit">First Visit</div>
+                <div class="stat-label">Last Visit</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="download-buttons">
+                <button class="download-btn" id="downloadPdfBtn">📄 Download as PDF</button>
+                <button class="download-btn" id="downloadBtn">⬇ Download as HTML</button>
+            </div>
+            <div class="section">
+                <h2>Professional Summary</h2>
+                <p>Experienced IT Support Specialist with over 2 years in technical support and customer service, skilled in troubleshooting, network management, and AV technology. Recently worked at JD Sports in a contract position, providing IT support across retail stores, corporate offices, and warehouses. Leveraging nearly two years of experience at Juniper Networks, I am adept at diagnosing and resolving hardware, software, and network issues. Proficient in Active Directory, Networking, Microsoft Intune, Office 365, Hyper-V, VMware, and service ticketing platforms like ServiceNow and Jira. Recognized for adaptability, problem-solving abilities, and a proactive approach to evolving IT trends, I am enthusiastic about contributing to a dynamic IT team.</p>
+            </div>
+
+            <div class="section">
+                <h2>Certifications</h2>
+                <div class="certifications">
+                    <div class="cert-badge">🎓 AZ-900: Microsoft Azure Fundamentals</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Technical Skills</h2>
+                <div class="skill-category">
+                    <div class="skill-category-title">Operating Systems</div>
+                    <div class="skills">
+                        <span class="skill-tag">Microsoft Windows</span>
+                        <span class="skill-tag">MacOS</span>
+                        <span class="skill-tag">Linux</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Networking</div>
+                    <div class="skills">
+                        <span class="skill-tag">DHCP</span>
+                        <span class="skill-tag">DNS</span>
+                        <span class="skill-tag">TCP/IP</span>
+                        <span class="skill-tag">Routers</span>
+                        <span class="skill-tag">Switches</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <div class="skill-category-title">Applications & Tools</div>
+                    <div class="skills">
+                        <span class="skill-tag">Microsoft Office 365</span>
+                        <span class="skill-tag">MS Teams</span>
+                        <span class="skill-tag">ZOOM</span>
+                        <span class="skill-tag">Active Directory</span>
+                        <span class="skill-tag">Intune MDM</span>
+                        <span class="skill-tag">RSAT</span>
+                        <span class="skill-tag">ServiceNow</span>
+                        <span class="skill-tag">Jira</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Hardware & AV</div>
+                    <div class="skills">
+                        <span class="skill-tag">Hardware Installation</span>
+                        <span class="skill-tag">Network Configuration</span>
+                        <span class="skill-tag">Polycom AV Equipment</span>
+                        <span class="skill-tag">Uniflow Printers</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Professional Experience</h2>
+                
+                <div class="experience-item">
+                    <h3>IT Support Analyst (Contract)</h3>
+                    <p class="company">JD Sports Australia and New Zealand</p>
+                    <p class="meta">Leppington, NSW, Australia | October 2024 - November 2024</p>
+                    <ul>
+                        <li>Delivered technical support to JD Sports stores, warehouses, and corporate users, resolving technical issues across POS systems, store networks, and mobile devices</li>
+                        <li>Provided on-call support for in-store IT equipment, including setup and troubleshooting for computers, LAN/WiFi, and mobile devices</li>
+                        <li>Assisted in new store setups by configuring networks, deploying software, and enrolling devices through Intune, ensuring seamless operations</li>
+                        <li>Managed corporate IT support by troubleshooting hardware, software, and network issues, and configuring meeting room technology</li>
+                        <li>Maintained IT asset inventory and administered systems including Office365, Active Directory, and Jira Service Management</li>
+                        <li>Documented support processes, contributed to user training materials, and identified opportunities for IT service improvements</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>IT Support Specialist</h3>
+                    <p class="company">Juniper Networks Pty Ltd</p>
+                    <p class="meta">North Sydney, NSW, Australia | November 2018 - October 2020</p>
+                    <ul>
+                        <li>Provided dedicated on-site and remote support to users in the APAC region, addressing day-to-day technical issues efficiently through Onsite Support and the Connect Online Global Service Desk System</li>
+                        <li>Assisted in monitoring and maintenance of AV equipment in conference rooms</li>
+                        <li>Supported Mobile Device Management using Intune and managed Mobility Plan Services</li>
+                        <li>Assisted L3 support teams for configuring and managing hardware in IT Labs</li>
+                        <li>Managed onboarding/offboarding of end-users and asset management</li>
+                        <li>Managed inventory and facilitated hardware procurement, ensuring meticulous upkeep of the asset database</li>
+                        <li>Provided support for web-based applications including SAP, Salesforce, McAfee antivirus, Pulse VPN, and O365</li>
+                        <li>Utilized ServiceNow ticketing system to proactively manage incidents and requests, ensuring positive client experience</li>
+                        <li>Documented and reported known issues with effective solutions and standardized troubleshooting procedures, consistently meeting KPIs and SLAs</li>
+                        <li>Conducted training sessions for new hires during IT induction and provided ongoing support to new IT team members</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>EME Engineer</h3>
+                    <p class="company">Nokia Solutions & Networks (Contract)</p>
+                    <p class="meta">North Sydney, NSW, Australia | August 2022 - February 2024</p>
+                    <ul>
+                        <li>Assessed wireless telecommunication sites for EME compliance, providing solutions to reduce risks in mobile carrier installations</li>
+                        <li>Reviewed design documents, including Antenna Systems and Plumbing Diagrams</li>
+                        <li>Conducted site visits and created site drawings using RF modelling software (IXUS), applying detailed technical skills</li>
+                        <li>Demonstrated strong problem-solving abilities, client communication, technical troubleshooting, and teamwork</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>EME Engineer</h3>
+                    <p class="company">Catalyst One Pty Ltd</p>
+                    <p class="meta">Macquarie Park, NSW, Australia | October 2020 - June 2022</p>
+                    <ul>
+                        <li>Assessed wireless telecommunication sites for EME compliance</li>
+                        <li>Conducted technical site assessments and created detailed documentation</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Systems Engineer</h3>
+                    <p class="company">Sublime International Pvt Ltd</p>
+                    <p class="meta">Kathmandu, Nepal | January 2016 - August 2016</p>
+                    <ul>
+                        <li>Oversaw technical department, managing installation, troubleshooting and configuration of various Security Systems including Biometric, CCTV systems, and RFID-based door lock systems</li>
+                        <li>Conducted training sessions for Marketing and Sales teams, providing comprehensive technical specifications</li>
+                        <li>Ensured adherence to precise product quality and specifications, maintaining high standards of customer satisfaction</li>
+                        <li>Conducted site surveys and system planning, studying customer requirements and necessary supplies</li>
+                        <li>Provided leadership to technicians during on-site operations, ensuring proper installation and high quality of service</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Education</h2>
+                <div class="education-item">
+                    <h3>Master of Engineering - Telecommunication</h3>
+                    <p class="company">University of Technology Sydney (UTS)</p>
+                    <p class="meta">Sub-Major: Cybersecurity | 2018</p>
+                </div>
+                <div class="education-item">
+                    <h3>Bachelor of ECE Engineering</h3>
+                    <p class="company">Kathmandu Engineering College (KEC)</p>
+                    <p class="meta">2015</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="achievements">
+                    <h3>🏆 Key Achievements</h3>
+                    <ul>
+                        <li>Added OOBE Windows Autopilot configuration feature for imaging Windows devices in JD Sports</li>
+                        <li>Above 90% of tickets closed within the SLA at Juniper Network</li>
+                        <li>Added Mobility plan to end-users based in NZ while at Juniper</li>
+                        <li>Completed 140+ EME assessments of sites while at Nokia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Core Abilities</h2>
+                <div class="skills">
+                    <span class="skill-tag">Communication</span>
+                    <span class="skill-tag">Problem-Solving</span>
+                    <span class="skill-tag">Adaptability</span>
+                    <span class="skill-tag">Customer Focus</span>
+                    <span class="skill-tag">Teamwork</span>
+                    <span class="skill-tag">Attention to Detail</span>
+                    <span class="skill-tag">Time Management</span>
+                    <span class="skill-tag">Leadership</span>
+                    <span class="skill-tag">Critical Thinking</span>
+                    <span class="skill-tag">Eager to Learn</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Languages</h2>
+                <div class="skills">
+                    <span class="skill-tag">English</span>
+                    <span class="skill-tag">Nepali</span>
+                    <span class="skill-tag">Newari</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Biswash Shrestha | IT Support Analyst | Sydney, Australia</p>
+            <p style="margin-top: 5px; font-size: 0.85em;">References Available Upon Request</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== PAGE STATISTICS =====
+        // Track page views
+        let pageViews = parseInt(localStorage.getItem('pageViews') || '0');
+        pageViews++;
+        localStorage.setItem('pageViews', pageViews);
+        document.getElementById('pageViews').textContent = pageViews;
+
+        // Track time on page
+        let startTime = Date.now();
+        setInterval(() => {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timeOnPage').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }, 1000);
+
+        // Track last visit
+        const lastVisit = localStorage.getItem('lastVisit');
+        if (lastVisit) {
+            const lastDate = new Date(lastVisit);
+            const today = new Date();
+            const diffDays = Math.floor((today - lastDate) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) {
+                document.getElementById('lastVisit').textContent = 'Today';
+            } else if (diffDays === 1) {
+                document.getElementById('lastVisit').textContent = 'Yesterday';
+            } else {
+                document.getElementById('lastVisit').textContent = diffDays + ' days ago';
+            }
+        }
+        localStorage.setItem('lastVisit', new Date().toISOString());
+
+        // ===== SCROLL PROGRESS BAR =====
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = scrolled + '%';
+        });
+
+        // ===== THEME TOGGLE =====
+        let brightnessLevel = parseInt(localStorage.getItem('brightnessLevel') || '100');
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            brightnessLevel = brightnessLevel === 100 ? 60 : 100;
+            localStorage.setItem('brightnessLevel', brightnessLevel);
+            document.querySelector('.container').style.filter = `brightness(${brightnessLevel}%)`;
+        });
+        // Apply saved brightness
+        document.querySelector('.container').style.filter = `brightness(${brightnessLevel}%)`;
+
+        // ===== DOWNLOAD RESUME AS PDF =====
+        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+            // Hide interactive elements before printing
+            const elementsToHide = [
+                document.querySelector('.download-buttons'),
+                document.getElementById('themeToggle'),
+                document.querySelector('.scroll-progress'),
+                document.querySelector('.binary-rain'),
+                document.querySelector('.stats-bar')
+            ];
+            
+            elementsToHide.forEach(el => {
+                if (el) el.style.display = 'none';
+            });
+            
+            // Trigger print dialog (user can save as PDF)
+            window.print();
+            
+            // Restore hidden elements after print dialog
+            setTimeout(() => {
+                elementsToHide.forEach(el => {
+                    if (el) el.style.display = '';
+                });
+            }, 1000);
+            
+            // Visual feedback
+            const btn = document.getElementById('downloadPdfBtn');
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Opening Print Dialog...';
+            btn.style.background = 'rgba(0, 100, 0, 0.8)';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = 'rgba(0, 50, 0, 0.6)';
+            }, 2000);
+        });
+
+        // ===== DOWNLOAD RESUME AS HTML =====
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const element = document.documentElement;
+            const clone = element.cloneNode(true);
+            
+            // Remove interactive elements from clone
+            const scriptTags = clone.querySelectorAll('script');
+            scriptTags.forEach(tag => tag.remove());
+            
+            const blob = new Blob([clone.outerHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Biswash_Shrestha_Resume.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            // Visual feedback
+            const btn = document.getElementById('downloadBtn');
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Downloaded!';
+            btn.style.background = 'rgba(0, 100, 0, 0.8)';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = 'rgba(0, 50, 0, 0.6)';
+            }, 2000);
+        });
+
+        // ===== SMOOTH SCROLL FOR SECTIONS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== ANIMATE SKILL TAGS ON SCROLL =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Create binary rain effect
+        const binaryRain = document.getElementById('binaryRain');
+        const columns = Math.floor(window.innerWidth / 40);
+        
+        function createBinaryColumn(index) {
+            const column = document.createElement('div');
+            column.className = 'binary-column';
+            column.style.left = (index * 40) + 'px';
+            column.style.top = '0';
+            
+            const duration = Math.random() * 8 + 10;
+            const delay = Math.random() * 5;
+            
+            column.style.animationDuration = duration + 's';
+            column.style.animationDelay = delay + 's';
+            
+            let binaryString = '';
+            const lines = 60;
+            for (let j = 0; j < lines; j++) {
+                for (let k = 0; k < 1; k++) {
+                    binaryString += Math.random() > 0.5 ? '1' : '0';
+                }
+                binaryString += '\n';
+            }
+            column.textContent = binaryString;
+            
+            return column;
+        }
+        
+        for (let i = 0; i < columns; i++) {
+            binaryRain.appendChild(createBinaryColumn(i));
+        }
+
+        setInterval(() => {
+            const allColumns = document.querySelectorAll('.binary-column');
+            if (allColumns.length > 0) {
+                const randomColumn = allColumns[Math.floor(Math.random() * allColumns.length)];
+                const randomOpacity = Math.random() * 0.4 + 0.3;
+                randomColumn.style.color = `rgba(0, 255, 0, ${randomOpacity})`;
+            }
+        }, 200);
+
+        binaryRain.addEventListener('animationiteration', (e) => {
+            if (e.target.classList.contains('binary-column')) {
+                const index = Array.from(binaryRain.children).indexOf(e.target);
+                e.target.remove();
+                binaryRain.appendChild(createBinaryColumn(index));
+            }
+        });
+    </script>
+</body>
+</html>
